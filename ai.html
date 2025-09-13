@@ -1,0 +1,85 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>Student Wellness Check-in</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <style>
+    body { font-family: system-ui, -apple-system, Roboto, Arial; padding: 20px; max-width: 800px; margin:auto; }
+    label { display:block; margin-top:10px; }
+    input[type="text"], textarea { width:100%; padding:8px; }
+    .row { display:flex; gap:10px; }
+    .col { flex:1; }
+    .btn { margin-top:12px; padding:10px 16px; border-radius:6px; border:none; cursor:pointer; background:#2b6cb0; color:white; }
+    .alert { background:#ffecec; border-left:4px solid #f44336; padding:12px; margin-top:12px;}
+  </style>
+</head>
+<body>
+  <h1>Daily Wellness Check-in</h1>
+
+  {% if name %}
+    <div>Thanks, <strong>{{ name }}</strong> — your check-in is recorded.</div>
+  {% endif %}
+
+  {% if flagged %}
+    <div class="alert">
+      <strong>Important:</strong> Your responses suggest you might be having a difficult time. If you're in immediate danger, contact emergency services now. If you'd like, please reach out to a counselor or trusted person.
+    </div>
+  {% endif %}
+
+  <form action="/submit" method="POST">
+    <label>Full name (or nickname)
+      <input type="text" name="student_name" placeholder="Your name" required/>
+    </label>
+
+    <div class="row">
+      <div class="col">
+        <label>Mood (1 = very low, 10 = very good)
+          <input type="number" name="mood" min="1" max="10" value="6" required/>
+        </label>
+      </div>
+      <div class="col">
+        <label>Stress (1 low - 10 high)
+          <input type="number" name="stress" min="1" max="10" value="5" required/>
+        </label>
+      </div>
+      <div class="col">
+        <label>Sleep hours (last night)
+          <input type="number" step="0.1" name="sleep_hours" value="7"/>
+        </label>
+      </div>
+    </div>
+
+    <fieldset style="margin-top:12px; padding:10px;">
+      <legend>PHQ-2 quick screen (past 2 weeks)</legend>
+      <label>1) Little interest or pleasure in doing things?
+        <select name="phq2_q1">
+          <option value="">Prefer not to answer</option>
+          <option value="0">Not at all</option>
+          <option value="1">Several days</option>
+          <option value="2">More than half the days</option>
+          <option value="3">Nearly every day</option>
+        </select>
+      </label>
+      <label>2) Feeling down, depressed, or hopeless?
+        <select name="phq2_q2">
+          <option value="">Prefer not to answer</option>
+          <option value="0">Not at all</option>
+          <option value="1">Several days</option>
+          <option value="2">More than half the days</option>
+          <option value="3">Nearly every day</option>
+        </select>
+      </label>
+    </fieldset>
+
+    <label>Notes (how are you feeling? anything to share?)
+      <textarea name="notes" rows="5" placeholder="Write anything — it's private to the wellness team"></textarea>
+    </label>
+
+    <button class="btn" type="submit">Submit check-in</button>
+  </form>
+
+  <hr/>
+  <p><a href="/dashboard">Admin dashboard & alerts</a></p>
+</body>
+</html>
